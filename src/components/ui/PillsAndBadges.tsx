@@ -35,7 +35,7 @@ export function FilterPill({
 /* --- 2. Tag --- */
 export interface TagProps {
   label: string;
-  variant?: "default" | "ink" | "blue" | "yellow";
+  variant?: "default" | "ink" | "blue" | "yellow" | "green";
   className?: string;
 }
 
@@ -45,6 +45,7 @@ export function Tag({ label, variant = "default", className = "" }: TagProps) {
     ink: styles.tagInk,
     blue: styles.tagBlue,
     yellow: styles.tagYellow,
+    green: styles.tagGreen,
   }[variant];
 
   return (

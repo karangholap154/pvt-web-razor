@@ -53,6 +53,7 @@ export interface Note {
   contributor_id?: string | null;
   contributor_username?: string | null;
   contributor_name?: string | null;
+  syllabus_pattern?: string | null;
 }
 
 export interface Article {

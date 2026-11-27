@@ -61,15 +61,31 @@ export default function AdminNotesTab({
               {note.subject || note.title}
             </td>
             <td className={styles.td}>
-              <span className={styles.tagMono} style={{ fontSize: "0.72rem" }}>
-                {note.university
-                  ? note.university
-                      .replace("University", "Univ.")
-                      .replace("Savitribai Phule Pune", "SPPU")
-                      .replace("Dr. Babasaheb Ambedkar Technological", "DBATU")
-                      .replace("Shivaji", "SUK")
-                  : "—"}
-              </span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+                <span className={styles.tagMono} style={{ fontSize: "0.72rem" }}>
+                  {note.university
+                    ? note.university
+                        .replace("University", "Univ.")
+                        .replace("Savitribai Phule Pune", "SPPU")
+                        .replace("Dr. Babasaheb Ambedkar Technological", "DBATU")
+                        .replace("Shivaji", "SUK")
+                    : "—"}
+                </span>
+                {note.syllabus_pattern && (
+                  <span
+                    className={styles.badge}
+                    style={{
+                      fontSize: "0.64rem",
+                      backgroundColor: note.syllabus_pattern.includes("NEP") ? "#F0FDF4" : "#F1F5F9",
+                      color: note.syllabus_pattern.includes("NEP") ? "#166534" : "#475569",
+                      border: `1px solid ${note.syllabus_pattern.includes("NEP") ? "#BBF7D0" : "#CBD5E1"}`,
+                      width: "fit-content",
+                    }}
+                  >
+                    {note.syllabus_pattern}
+                  </span>
+                )}
+              </div>
             </td>
             <td className={styles.td}>
               <div style={{ display: "flex", gap: "0.3rem", flexWrap: "wrap" }}>

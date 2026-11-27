@@ -72,7 +72,7 @@ export async function GET(request: Request) {
     // 2. Build filtered notes query with relational contributor join
     let query = supabase
       .from("notes")
-      .select("id, title, branch, semester, download_url, video_url, price, university, subject, resource_type, coverage_scope, contributor_id, is_community_contributed, users:contributor_id(username, full_name)", { count: "exact" });
+      .select("id, title, branch, semester, download_url, video_url, price, university, subject, resource_type, coverage_scope, contributor_id, is_community_contributed, syllabus_pattern, users:contributor_id(username, full_name)", { count: "exact" });
 
     if (source === "official") {
       query = query.or("resource_type.eq.official_subject,and(is_community_contributed.is.null,resource_type.is.null),and(is_community_contributed.eq.false,resource_type.is.null)");
@@ -130,6 +130,7 @@ export async function GET(request: Request) {
         university: item.university,
         is_community_contributed: item.is_community_contributed,
         contributor_id: item.contributor_id,
+        syllabus_pattern: item.syllabus_pattern || null,
         // Omit raw storage URL for paid resources in public API responses
         download_url: item.price && Number(item.price) > 0 ? null : item.download_url,
         contributor_username: userProfile?.username ?? null,

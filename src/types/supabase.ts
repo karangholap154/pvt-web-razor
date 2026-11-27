@@ -175,6 +175,7 @@ export type Database = {
           contributor_id?: string | null
           is_community_contributed?: boolean | null
           platform_commission_rate?: number | null
+          syllabus_pattern?: string | null
         }
         Insert: {
           branch: string
@@ -192,6 +193,7 @@ export type Database = {
           contributor_id?: string | null
           is_community_contributed?: boolean | null
           platform_commission_rate?: number | null
+          syllabus_pattern?: string | null
         }
         Update: {
           branch?: string
@@ -209,6 +211,7 @@ export type Database = {
           contributor_id?: string | null
           is_community_contributed?: boolean | null
           platform_commission_rate?: number | null
+          syllabus_pattern?: string | null
         }
         Relationships: [
           {
@@ -237,6 +240,7 @@ export type Database = {
           subject?: string | null
           resource_type?: string | null
           is_supplementary?: boolean | null
+          syllabus_pattern?: string | null
         }
         Insert: {
           admin_feedback?: string | null
@@ -254,6 +258,7 @@ export type Database = {
           subject?: string | null
           resource_type?: string | null
           is_supplementary?: boolean | null
+          syllabus_pattern?: string | null
         }
         Update: {
           admin_feedback?: string | null
@@ -271,6 +276,7 @@ export type Database = {
           subject?: string | null
           resource_type?: string | null
           is_supplementary?: boolean | null
+          syllabus_pattern?: string | null
         }
         Relationships: []
       }

@@ -150,6 +150,12 @@ export default function AdminReviewModal({
                   <span className={styles.metaItemVal}>{sub.university || "—"}</span>
                 </div>
                 <div className={styles.metaItem}>
+                  <span className={styles.metaItemLabel}>Syllabus Pattern</span>
+                  <span className={styles.metaItemVal} style={{ fontWeight: 600, color: sub.syllabus_pattern?.includes("NEP") ? "#16a34a" : "#2563eb" }}>
+                    {sub.syllabus_pattern || "Not Specified"}
+                  </span>
+                </div>
+                <div className={styles.metaItem}>
                   <span className={styles.metaItemLabel}>Branch & Semester</span>
                   <span className={styles.metaItemVal}>
                     {sub.branch} • Sem {sub.semester}

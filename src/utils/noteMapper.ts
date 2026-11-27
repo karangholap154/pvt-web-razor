@@ -18,6 +18,8 @@ export interface RawNoteRow {
   contributor_id?: string | null;
   contributor_username?: string | null;
   contributor_name?: string | null;
+  syllabus_pattern?: string | null;
+  syllabusPattern?: string | null;
   users?:
     | { username?: string | null; full_name?: string | null }
     | { username?: string | null; full_name?: string | null }[]
@@ -67,5 +69,6 @@ export function mapDbRowToNote(
       item.contributor_username ?? userProfile?.username ?? null,
     contributor_name:
       item.contributor_name ?? userProfile?.full_name ?? null,
+    syllabus_pattern: item.syllabus_pattern || item.syllabusPattern || null,
   };
 }

@@ -32,7 +32,7 @@ export async function getPublicNotesData(
     let query = supabase
       .from("notes")
       .select(
-        "id, title, branch, semester, download_url, video_url, price, university, subject, resource_type, coverage_scope, contributor_id, is_community_contributed"
+        "id, title, branch, semester, download_url, video_url, price, university, subject, resource_type, coverage_scope, contributor_id, is_community_contributed, syllabus_pattern"
       )
       .order("title", { ascending: true })
       .limit(100);

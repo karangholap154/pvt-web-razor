@@ -21,6 +21,7 @@ export async function POST(request: Request) {
       subject,
       resourceType,
       coverageScope,
+      syllabusPattern,
     } = await request.json();
 
     if (!title || !branch || !semester) {
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
         video_url: videoUrl || "",
         price: price ? Number(price) : 0,
         university: university || null,
+        syllabus_pattern: syllabusPattern || null,
       })
       .select()
       .single();
@@ -83,6 +85,7 @@ export async function PUT(request: Request) {
       subject,
       resourceType,
       coverageScope,
+      syllabusPattern,
     } = await request.json();
 
     if (!id || !title || !branch || !semester) {
@@ -105,6 +108,7 @@ export async function PUT(request: Request) {
         video_url: videoUrl || "",
         price: price ? Number(price) : 0,
         university: university || null,
+        syllabus_pattern: syllabusPattern !== undefined ? (syllabusPattern || null) : undefined,
       })
       .eq("id", id)
       .select()

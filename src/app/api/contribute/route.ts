@@ -41,14 +41,15 @@ export async function POST(request: Request) {
     const semester = (formData.get("semester") as string || "").trim();
     const subject = (formData.get("subject") as string || "").trim() || null;
     const resourceType = (formData.get("resourceType") as string || "").trim() || "supplementary_guide";
+    const syllabusPattern = (formData.get("syllabusPattern") as string || "").trim() || null;
     const rawPrice = Number(formData.get("suggestedPrice")) || 0;
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    if (!title || !university || !branch || !semester) {
-      return NextResponse.json({ error: "Missing required metadata fields" }, { status: 400 });
+    if (!title || !university || !branch || !semester || !syllabusPattern) {
+      return NextResponse.json({ error: "Missing required metadata fields (Title, University, Branch, Semester, Syllabus Pattern)" }, { status: 400 });
     }
 
     // 1. Enforce PDF extension & MIME type
@@ -122,6 +123,7 @@ export async function POST(request: Request) {
         subject,
         resource_type: resourceType,
         is_supplementary: resourceType !== "official_subject",
+        syllabus_pattern: syllabusPattern,
         suggested_price: price,
         file_url: fileUrl,
         status: "pending",

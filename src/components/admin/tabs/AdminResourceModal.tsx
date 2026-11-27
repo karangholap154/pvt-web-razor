@@ -3,6 +3,7 @@
 import styles from "@/app/admin/admin.module.css";
 import BranchSelect from "@/components/ui/BranchSelect";
 import { SEMESTERS } from "@/data/mockData";
+import { getSyllabusPatternsForUniversity } from "@/utils/constants";
 
 interface AdminResourceModalProps {
   isOpen: boolean;
@@ -22,6 +23,8 @@ interface AdminResourceModalProps {
   setNoteResourceType: (val: string) => void;
   noteUniversity: string;
   setNoteUniversity: (val: string) => void;
+  noteSyllabusPattern: string;
+  setNoteSyllabusPattern: (val: string) => void;
   noteBranch: string;
   setNoteBranch: (val: string) => void;
   noteSemester: string;
@@ -72,6 +75,8 @@ export default function AdminResourceModal({
   setNoteResourceType,
   noteUniversity,
   setNoteUniversity,
+  noteSyllabusPattern,
+  setNoteSyllabusPattern,
   noteBranch,
   setNoteBranch,
   noteSemester,
@@ -180,20 +185,51 @@ export default function AdminResourceModal({
                   </div>
                 </div>
 
-                <div className={styles.inputGroup}>
-                  <label className={styles.label}>University</label>
-                  <select
-                    className={styles.select}
-                    value={noteUniversity}
-                    onChange={(e) => setNoteUniversity(e.target.value)}
-                  >
-                    <option value="Mumbai University">Mumbai University</option>
-                    <option value="Savitribai Phule Pune University">Savitribai Phule Pune University (SPPU)</option>
-                    <option value="Nagpur University">Nagpur University</option>
-                    <option value="Amravati University">Amravati University</option>
-                    <option value="Dr. Babasaheb Ambedkar Technological University">Dr. Babasaheb Ambedkar Technological University (DBATU)</option>
-                    <option value="Shivaji University">Shivaji University (SUK)</option>
-                  </select>
+                <div className={styles.formGrid}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.label}>University</label>
+                    <select
+                      className={styles.select}
+                      value={noteUniversity}
+                      onChange={(e) => {
+                        const newUni = e.target.value;
+                        setNoteUniversity(newUni);
+                        const patterns = getSyllabusPatternsForUniversity(newUni);
+                        if (patterns.length > 0) {
+                          setNoteSyllabusPattern(patterns[0]);
+                        }
+                      }}
+                    >
+                      <option value="Mumbai University">Mumbai University</option>
+                      <option value="Savitribai Phule Pune University">Savitribai Phule Pune University (SPPU)</option>
+                      <option value="Nagpur University">Nagpur University</option>
+                      <option value="Amravati University">Amravati University</option>
+                      <option value="Dr. Babasaheb Ambedkar Technological University">Dr. Babasaheb Ambedkar Technological University (DBATU)</option>
+                      <option value="Shivaji University">Shivaji University (SUK)</option>
+                    </select>
+                  </div>
+
+                  <div className={styles.inputGroup}>
+                    <label className={styles.label}>Syllabus Pattern / Scheme</label>
+                    <select
+                      className={styles.select}
+                      value={noteSyllabusPattern}
+                      onChange={(e) => setNoteSyllabusPattern(e.target.value)}
+                      required
+                    >
+                      {getSyllabusPatternsForUniversity(noteUniversity).map((pattern) => (
+                        <option key={pattern} value={pattern}>
+                          {pattern}
+                        </option>
+                      ))}
+                      {/* If editing an existing note that has a custom or older value not in the list, keep it visible */}
+                      {noteSyllabusPattern &&
+                        !getSyllabusPatternsForUniversity(noteUniversity).includes(noteSyllabusPattern) && (
+                          <option value={noteSyllabusPattern}>{noteSyllabusPattern}</option>
+                        )}
+                      <option value="Previous / Legacy Scheme">Previous / Legacy Scheme</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className={styles.formGrid}>

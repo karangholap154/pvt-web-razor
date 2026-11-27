@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useToast } from "@/components/providers/ToastProvider";
 import { BRANCHES, SEMESTERS } from "@/data/mockData";
-import { UNIVERSITIES } from "@/utils/constants";
+import { UNIVERSITIES, getSyllabusPatternsForUniversity } from "@/utils/constants";
 import BranchSelect from "@/components/ui/BranchSelect";
 import styles from "./ContributeModal.module.css";
 import {
@@ -37,6 +37,8 @@ export default function ContributeModal({
   const [resourceType, setResourceType] = useState("supplementary_guide");
   const [isSupplementaryConfirmed, setIsSupplementaryConfirmed] = useState(true);
   const [university, setUniversity] = useState<string>(defaultUniversity || UNIVERSITIES[0].value);
+  const initialPatterns = getSyllabusPatternsForUniversity(defaultUniversity || UNIVERSITIES[0].value);
+  const [syllabusPattern, setSyllabusPattern] = useState<string>(initialPatterns[0] || "NEP 2020 Scheme (Latest)");
   const [branch, setBranch] = useState<string>(defaultBranch || BRANCHES[0]);
   const [semester, setSemester] = useState<string>(SEMESTERS[0]);
   const [price, setPrice] = useState<number>(0);
@@ -115,6 +117,11 @@ export default function ContributeModal({
       return;
     }
 
+    if (!syllabusPattern.trim()) {
+      toast.warning("Please select or specify the syllabus pattern/scheme for your notes.");
+      return;
+    }
+
     // Enforce price range 0 to 99
     if (price < 0 || price > 99) {
       toast.error("Price must be between ₹0 (Free) and maximum ₹99.");
@@ -132,6 +139,7 @@ export default function ContributeModal({
       formData.append("university", university);
       formData.append("branch", branch);
       formData.append("semester", semester);
+      formData.append("syllabusPattern", syllabusPattern.trim());
       formData.append("suggestedPrice", price.toString());
 
       const res = await fetch("/api/contribute", {
@@ -316,16 +324,23 @@ export default function ContributeModal({
             </div>
           </div>
 
-          {/* University & Branch */}
+          {/* University & Syllabus Pattern */}
           <div className={styles.grid2Col}>
             <div className={styles.formGroup}>
               <label htmlFor="contribute-univ-select" className={styles.fieldLabel}>
-                <span>University</span>
+                <span>University <span className={styles.reqStar}>*</span></span>
               </label>
               <select
                 id="contribute-univ-select"
                 value={university}
-                onChange={(e) => setUniversity(e.target.value)}
+                onChange={(e) => {
+                  const newUni = e.target.value;
+                  setUniversity(newUni);
+                  const patterns = getSyllabusPatternsForUniversity(newUni);
+                  if (patterns.length > 0) {
+                    setSyllabusPattern(patterns[0]);
+                  }
+                }}
                 className={styles.selectInput}
               >
                 {UNIVERSITIES.map((u) => (
@@ -337,8 +352,38 @@ export default function ContributeModal({
             </div>
 
             <div className={styles.formGroup}>
+              <label htmlFor="contribute-pattern-select" className={styles.fieldLabel}>
+                <span>Syllabus Pattern / Scheme <span className={styles.reqStar}>*</span></span>
+              </label>
+              <select
+                id="contribute-pattern-select"
+                value={syllabusPattern}
+                onChange={(e) => setSyllabusPattern(e.target.value)}
+                required
+                className={styles.selectInput}
+              >
+                {getSyllabusPatternsForUniversity(university).map((pattern) => (
+                  <option key={pattern} value={pattern}>
+                    {pattern}
+                  </option>
+                ))}
+                {syllabusPattern &&
+                  !getSyllabusPatternsForUniversity(university).includes(syllabusPattern) && (
+                    <option value={syllabusPattern}>{syllabusPattern}</option>
+                  )}
+                <option value="Previous / Legacy Scheme">Previous / Legacy Scheme</option>
+              </select>
+              <span className={styles.inputHelper}>
+                Select the exact curriculum pattern this note belongs to
+              </span>
+            </div>
+          </div>
+
+          {/* Branch & Semester */}
+          <div className={styles.grid2Col}>
+            <div className={styles.formGroup}>
               <label htmlFor="contribute-branch-select" className={styles.fieldLabel}>
-                <span>Engineering Branch</span>
+                <span>Engineering Branch <span className={styles.reqStar}>*</span></span>
               </label>
               <BranchSelect
                 id="contribute-branch-select"

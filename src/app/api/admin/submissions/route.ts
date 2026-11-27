@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     if (auth.errorResponse) return auth.errorResponse;
 
     const body = await request.json();
-    const { submissionId, action, finalPrice, adminFeedback, finalSubject, finalResourceType } = body;
+    const { submissionId, action, finalPrice, adminFeedback, finalSubject, finalResourceType, finalSyllabusPattern } = body;
 
     if (!submissionId || !action || !["approve", "reject", "delete"].includes(action)) {
       return NextResponse.json({ error: "Invalid submission parameters" }, { status: 400 });
@@ -263,6 +263,7 @@ export async function POST(request: Request) {
     const noteId = `${titleSlug}-${randSuffix}`;
     const assignedSubject = (finalSubject || submission.subject || submission.title || "General").trim();
     const assignedResourceType = (finalResourceType || submission.resource_type || "supplementary_guide").trim();
+    const assignedSyllabusPattern = (finalSyllabusPattern || submission.syllabus_pattern || null);
 
     const { data: publishedNote, error: noteInsertError } = await supabaseAdmin
       .from("notes")
@@ -275,6 +276,7 @@ export async function POST(request: Request) {
         university: submission.university,
         branch: submission.branch,
         semester: submission.semester,
+        syllabus_pattern: assignedSyllabusPattern,
         download_url: liveFileUrl,
         price: approvedPrice,
         contributor_id: submission.user_id,

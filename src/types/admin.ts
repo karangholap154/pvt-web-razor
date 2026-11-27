@@ -49,6 +49,7 @@ export interface AdminSubmission {
   subject?: string | null;
   resource_type?: string | null;
   is_supplementary?: boolean | null;
+  syllabus_pattern?: string | null;
   user_profile?: { username?: string | null; email?: string | null; full_name?: string | null };
 }
 

@@ -77,6 +77,7 @@ export default function AdminConsole({
   const [notePrice, setNotePrice] = useState("0");
   const [noteSubject, setNoteSubject] = useState("");
   const [noteResourceType, setNoteResourceType] = useState("official_subject");
+  const [noteSyllabusPattern, setNoteSyllabusPattern] = useState("NEP 2020 Scheme (Latest)");
   const [uploading, setUploading] = useState(false);
   const [uploadSuccess, setUploadSuccess] = useState(false);
 
@@ -149,6 +150,7 @@ export default function AdminConsole({
     setNotePrice("0");
     setNoteSubject("");
     setNoteResourceType("official_subject");
+    setNoteSyllabusPattern("NEP 2020 Scheme (Latest)");
 
     setArticleId("");
     setArticleTitle("");
@@ -178,6 +180,7 @@ export default function AdminConsole({
     setNoteTitle(note.title);
     setNoteSubject(note.subject || note.title);
     setNoteResourceType(note.resource_type || (note.is_community_contributed ? "supplementary_guide" : "official_subject"));
+    setNoteSyllabusPattern(note.syllabus_pattern || "NEP 2020 Scheme (Latest)");
     setNoteBranch(note.branch);
     setNoteSemester(note.semester);
     setNoteUniversity(note.university || "Mumbai University");
@@ -263,6 +266,7 @@ export default function AdminConsole({
           branch: noteBranch,
           semester: noteSemester,
           university: noteUniversity,
+          syllabusPattern: noteSyllabusPattern,
           downloadUrl: noteDownload,
           videoUrl: noteVideo,
           price: Number(notePrice) || 0,
@@ -286,6 +290,7 @@ export default function AdminConsole({
             university: data.note.university,
             subject: data.note.subject || data.note.title,
             resource_type: data.note.resource_type || "official_subject",
+            syllabus_pattern: data.note.syllabus_pattern || noteSyllabusPattern,
             description: `${data.note.title} - ${data.note.branch} Engineering, ${data.note.semester} | ${data.note.university || ""}`,
             downloadUrl: data.note.download_url,
             videoUrl: data.note.video_url,
@@ -304,6 +309,7 @@ export default function AdminConsole({
                     university: data.note.university,
                     subject: data.note.subject || data.note.title,
                     resource_type: data.note.resource_type || "official_subject",
+                    syllabus_pattern: data.note.syllabus_pattern || noteSyllabusPattern,
                     description: `${data.note.title} - ${data.note.branch} Engineering, ${data.note.semester} | ${data.note.university || ""}`,
                     downloadUrl: data.note.download_url,
                     videoUrl: data.note.video_url,
@@ -701,6 +707,8 @@ export default function AdminConsole({
         setNoteResourceType={setNoteResourceType}
         noteUniversity={noteUniversity}
         setNoteUniversity={setNoteUniversity}
+        noteSyllabusPattern={noteSyllabusPattern}
+        setNoteSyllabusPattern={setNoteSyllabusPattern}
         noteBranch={noteBranch}
         setNoteBranch={setNoteBranch}
         noteSemester={noteSemester}

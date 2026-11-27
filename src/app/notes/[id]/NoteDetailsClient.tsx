@@ -295,6 +295,20 @@ export default function NoteDetailsClient({ note }: NoteDetailsClientProps) {
               <span className={styles.tagUniversity}>{note.university}</span>
             )}
 
+            {note.syllabus_pattern && (
+              <span
+                className={styles.tagUniversity}
+                style={{
+                  backgroundColor: note.syllabus_pattern.includes("NEP") ? "#F0FDF4" : "#F8FAFC",
+                  color: note.syllabus_pattern.includes("NEP") ? "#15803D" : "#334155",
+                  borderColor: note.syllabus_pattern.includes("NEP") ? "#86EFAC" : "#CBD5E1",
+                  fontWeight: 600,
+                }}
+              >
+                {note.syllabus_pattern}
+              </span>
+            )}
+
             {isPremium ? (
               <span className={styles.tagPricePaid}>₹{note.price}</span>
             ) : (
@@ -469,6 +483,16 @@ export default function NoteDetailsClient({ note }: NoteDetailsClientProps) {
                       </span>
                       <span className={styles.overviewTileValue}>
                         Semester {note.semester}
+                      </span>
+                    </div>
+
+                    <div className={styles.overviewTile}>
+                      <span className={styles.overviewTileLabel}>
+                        <LuBookOpen size={13} />
+                        Syllabus Pattern
+                      </span>
+                      <span className={styles.overviewTileValue} style={{ fontWeight: 600 }}>
+                        {note.syllabus_pattern || (note.university?.toLowerCase().includes("mumbai") ? "Rev-2019 ('C' Scheme)" : "Standard Curriculum")}
                       </span>
                     </div>
 

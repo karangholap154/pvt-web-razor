@@ -7,7 +7,7 @@ import { Note } from "@/data/mockData";
 import { Tag, PriceChip, TierBadge } from "@/components/ui/PillsAndBadges";
 import Button from "@/components/ui/Button";
 import { LuPlay, LuDownload, LuFileText } from "react-icons/lu";
-import { getShortUniversity, getShortBranch } from "@/utils/constants";
+import { getShortUniversity, getShortBranch, getShortSyllabusPattern } from "@/utils/constants";
 import styles from "./NoteCard.module.css";
 
 export interface NoteCardProps {
@@ -43,6 +43,8 @@ export default function NoteCard({
   const priceValue = isPaid ? note.price! : 0;
   const shortUni = getShortUniversity(note.university);
   const shortBranch = getShortBranch(note.branch);
+  const shortPattern = getShortSyllabusPattern(note.syllabus_pattern);
+  const isNep = !!(shortPattern && shortPattern.includes("NEP"));
 
   const handleCardClick = () => {
     router.push(`/notes/${note.id}`);
@@ -126,6 +128,12 @@ export default function NoteCard({
           ) : (
             <Tag label="Community" variant="blue" />
           )}
+          {shortPattern && (
+            <Tag
+              label={shortPattern}
+              variant={isNep ? "green" : "default"}
+            />
+          )}
           {resourceTag && <Tag label={resourceTag} variant="yellow" />}
           <Tag label="PDF" variant="default" />
         </div>
@@ -146,9 +154,10 @@ export default function NoteCard({
 
       {/* 2. Card Content Body */}
       <div className={styles.body}>
-        {/* Mono Spec Metadata Line (MU · SEM 5 · COMP) */}
+        {/* Mono Spec Metadata Line (MU · SEM 5 · COMP · NEP 2020) */}
         <div className={styles.metaRow}>
           {shortUni} · SEM {note.semester} · {shortBranch}
+          {shortPattern && ` · ${shortPattern}`}
         </div>
 
         {/* Display Title (Bricolage Grotesque) */}

@@ -95,3 +95,66 @@ export function getShortBranch(branch?: string | null): string {
   return branch.split(" ")[0].toUpperCase();
 }
 
+/**
+ * Standard syllabus patterns / schemes per university.
+ * Dynamic dropdown uses this mapping based on the selected university.
+ */
+export const UNIVERSITY_SYLLABUS_PATTERNS: Record<string, string[]> = {
+  "Mumbai University": [
+    "NEP 2020 Scheme (Latest)",
+    "Rev-2019 ('C' Scheme)",
+    "Rev-2016 (CBCGS)",
+    "Rev-2012 (CBSGS)",
+  ],
+  "Savitribai Phule Pune University": [
+    "2024 NEP Pattern (Latest)",
+    "2019 Pattern",
+    "2015 Pattern",
+    "2012 Pattern",
+  ],
+  "Dr. Babasaheb Ambedkar Technological University": [
+    "NEP 2020 Curriculum (Latest)",
+    "CBCS Pattern (2017-2020)",
+  ],
+  "Nagpur University": [
+    "NEP 2020 Scheme (Latest)",
+    "CBCS Scheme (Previous)",
+  ],
+  "Amravati University": [
+    "NEP 2020 Scheme (Latest)",
+    "CBCS Scheme (Previous)",
+  ],
+  "Shivaji University": [
+    "NEP 2020 Scheme (Latest)",
+    "CBCS Scheme (Previous)",
+  ],
+};
+
+export const DEFAULT_SYLLABUS_PATTERNS: string[] = [
+  "NEP 2020 Scheme (Latest)",
+  "Rev-2019 ('C' Scheme)",
+  "Previous / Legacy Scheme",
+];
+
+export function getSyllabusPatternsForUniversity(uni?: string | null): string[] {
+  if (!uni) return DEFAULT_SYLLABUS_PATTERNS;
+  const matchKey = Object.keys(UNIVERSITY_SYLLABUS_PATTERNS).find(
+    (k) => uni.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(uni.toLowerCase())
+  );
+  return matchKey ? UNIVERSITY_SYLLABUS_PATTERNS[matchKey] : DEFAULT_SYLLABUS_PATTERNS;
+}
+
+/**
+ * Shorten syllabus pattern for compact badge display (e.g. NEP 2020, Rev-2019)
+ */
+export function getShortSyllabusPattern(pattern?: string | null): string | null {
+  if (!pattern) return null;
+  const upper = pattern.toUpperCase();
+  if (upper.includes("NEP 2020") || upper.includes("2024 NEP") || upper.includes("NEP")) return "NEP 2020";
+  if (upper.includes("REV-2019") || upper.includes("2019 PATTERN") || upper.includes("REV 2019")) return "Rev-2019";
+  if (upper.includes("REV-2016") || upper.includes("2016")) return "Rev-2016";
+  if (upper.includes("CBCS")) return "CBCS";
+  if (upper.includes("2015")) return "2015 Pattern";
+  return pattern.length > 12 ? pattern.slice(0, 10) : pattern;
+}
+
