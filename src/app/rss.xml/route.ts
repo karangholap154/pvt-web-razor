@@ -26,6 +26,7 @@ export async function GET() {
           subject,
           price,
           resource_type,
+          syllabus_pattern,
           created_at
         `)
         .order("created_at", { ascending: false })
@@ -60,22 +61,25 @@ export async function GET() {
         const timestamp = note.created_at ? new Date(note.created_at).getTime() : 0;
         const univPrefix = note.university ? `[${note.university}] ` : "";
         const semPrefix = note.semester ? `(${note.semester}) ` : "";
+        const patternPrefix = note.syllabus_pattern ? `[${note.syllabus_pattern}] ` : "";
         const isFree = !note.price || Number(note.price) === 0;
         const priceLabel = isFree ? "Free Resource" : `Paid (₹${note.price})`;
+        const patternDesc = note.syllabus_pattern ? ` | Syllabus: ${note.syllabus_pattern}` : "";
 
-        const desc = `Study Note for ${note.subject || note.title} | University: ${note.university || "General"} | Branch: ${note.branch} | Semester: ${note.semester} | Access: ${priceLabel}`;
+        const desc = `Study Note for ${note.subject || note.title} | University: ${note.university || "General"}${patternDesc} | Branch: ${note.branch} | Semester: ${note.semester} | Access: ${priceLabel}`;
 
         const categories = [
           "Study Notes",
           note.university,
           note.branch,
           note.semester,
+          note.syllabus_pattern,
         ].filter(Boolean) as string[];
 
         itemsWithDates.push({
           timestamp,
           item: {
-            title: `[Note] ${univPrefix}${semPrefix}${note.title}`,
+            title: `[Note] ${univPrefix}${semPrefix}${patternPrefix}${note.title}`,
             link: itemUrl,
             guid: itemUrl,
             description: desc,

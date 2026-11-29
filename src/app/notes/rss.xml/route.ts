@@ -24,6 +24,7 @@ export async function GET(request: NextRequest) {
         subject,
         price,
         resource_type,
+        syllabus_pattern,
         created_at,
         users:contributor_id (full_name, username)
       `)
@@ -51,6 +52,7 @@ export async function GET(request: NextRequest) {
       const itemUrl = `${baseUrl}/notes/${item.id}`;
       const univTag = item.university ? `[${item.university}] ` : "";
       const semTag = item.semester ? `(${item.semester}) ` : "";
+      const patternTag = item.syllabus_pattern ? `[${item.syllabus_pattern}] ` : "";
       const isFree = !item.price || Number(item.price) === 0;
       const priceLabel = isFree ? "Free Resource" : `Paid (₹${item.price})`;
 
@@ -62,19 +64,25 @@ export async function GET(request: NextRequest) {
         item.university,
         item.branch,
         item.semester,
+        item.syllabus_pattern,
         item.subject,
       ].filter(Boolean) as string[];
+
+      const syllabusLine = item.syllabus_pattern
+        ? `<p><strong>Syllabus Pattern:</strong> ${item.syllabus_pattern}</p>`
+        : "";
 
       const description = `
         <p><strong>Subject:</strong> ${item.subject || item.title}</p>
         <p><strong>University:</strong> ${item.university || "General Engineering"}</p>
         <p><strong>Branch:</strong> ${item.branch} | <strong>Semester:</strong> ${item.semester}</p>
+        ${syllabusLine}
         <p><strong>Access:</strong> ${priceLabel}</p>
         <p><a href="${itemUrl}">View details and download on Private Academy</a></p>
       `.trim();
 
       return {
-        title: `${univTag}${semTag}${item.title}`,
+        title: `${univTag}${semTag}${patternTag}${item.title}`,
         link: itemUrl,
         guid: itemUrl,
         description,
